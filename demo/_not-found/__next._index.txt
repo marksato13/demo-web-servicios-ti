@@ -3,7 +3,7 @@
 4:"/demo-web-servicios-ti/_next/static/chunks/1nx5ac2ow8zwc.js"
 5:I[95407,["$3","$4"],""]
 6:I[3215,["$3","$4"],"Image"]
-:HL["/demo-web-servicios-ti/_next/static/chunks/1itejyjl_sa4d.css","style"]
+:HL["/demo-web-servicios-ti/_next/static/chunks/423nmrczcfoim.css","style"]
 2:T92e,// Va dentro de <head>: evita el destello del tema equivocado y responde al botón
 // aunque React todavía no haya cargado. Usa los mismos atributos que globals.css.
 (() => {
@@ -65,7 +65,7 @@
   });
 })();
 d:X
-0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demo-web-servicios-ti/_next/static/chunks/1itejyjl_sa4d.css","precedence":"next"}],["$","script","script-0",{"src":"/demo-web-servicios-ti/_next/static/chunks/31uhvq1pvpgfy.js","async":true}],["$","script","script-1",{"src":"/demo-web-servicios-ti/_next/static/chunks/1nx5ac2ow8zwc.js","async":true}]],["$","html",null,{"lang":"es-PE","className":"RobY9q_variable","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]}],["$","body",null,{"children":[["$","a",null,{"className":"saltar","href":"#contenido","children":"Saltar al contenido"}],["$","aside",null,{"className":"aviso","aria-label":"Aviso","children":"Propuesta de diseño de NinjaTech. No es la web oficial de Overware."}],["$","header",null,{"className":"cabecera","children":["$","div",null,{"className":"ancho","children":[["$","$L5",null,{"className":"marca","href":"/","prefetch":false,"children":["$","$L6",null,{"src":"/demo-web-servicios-ti/material/empresa/logo.webp","width":679,"height":175,"alt":"Overware Technology, inicio","preload":true,"fetchPriority":"high"}]}],"$L7"]}]}],"$L8","$L9","$La","$Lb"]}]]}]]}],"p":"$@c","v":null,"s":"$d"}}},"u":"$@e","b":"B1SX0HMbCTM_l1mNQ4fiB"}
+0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demo-web-servicios-ti/_next/static/chunks/423nmrczcfoim.css","precedence":"next"}],["$","script","script-0",{"src":"/demo-web-servicios-ti/_next/static/chunks/31uhvq1pvpgfy.js","async":true}],["$","script","script-1",{"src":"/demo-web-servicios-ti/_next/static/chunks/1nx5ac2ow8zwc.js","async":true}]],["$","html",null,{"lang":"es-PE","className":"RobY9q_variable","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]}],["$","body",null,{"children":[["$","a",null,{"className":"saltar","href":"#contenido","children":"Saltar al contenido"}],["$","aside",null,{"className":"aviso","aria-label":"Aviso","children":"Propuesta de diseño de NinjaTech. No es la web oficial de Overware."}],["$","header",null,{"className":"cabecera","children":["$","div",null,{"className":"ancho","children":[["$","$L5",null,{"className":"marca","href":"/","prefetch":false,"children":["$","$L6",null,{"src":"/demo-web-servicios-ti/material/empresa/logo.webp","width":679,"height":175,"alt":"Overware Technology, inicio","preload":true,"fetchPriority":"high"}]}],"$L7"]}]}],"$L8","$L9","$La","$Lb"]}]]}]]}],"p":"$@c","v":null,"s":"$d"}}},"u":"$@e","b":"-yhWnogEoXSp4rtxmmLmp"}
 f:I[84979,["$3","$4"],"Navegacion"]
 11:I[74559,["$3","$4"],"Movimiento"]
 12:I[17003,["$3","$4"],"Flotante"]
