@@ -1,0 +1,80 @@
+1:"$Sreact.fragment"
+3:"/demo-web-servicios-ti/_next/static/chunks/31uhvq1pvpgfy.js"
+4:"/demo-web-servicios-ti/_next/static/chunks/1nx5ac2ow8zwc.js"
+5:I[95407,["$3","$4"],""]
+6:I[3215,["$3","$4"],"Image"]
+:HL["/demo-web-servicios-ti/_next/static/chunks/1itejyjl_sa4d.css","style"]
+2:T92e,// Va dentro de <head>: evita el destello del tema equivocado y responde al botón
+// aunque React todavía no haya cargado. Usa los mismos atributos que globals.css.
+(() => {
+  const raiz = document.documentElement;
+  const equipo = () => (matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro");
+
+  try {
+    const guardado = localStorage.getItem("tema");
+    if (guardado) raiz.dataset.tema = guardado;
+  } catch {
+    // Con el almacenamiento bloqueado se sigue el tema del equipo.
+  }
+
+  /** Cambia al tema contrario del que se ve. Si coincide con el del equipo, vuelve a seguirlo. */
+  function alternar() {
+    const nuevo = (raiz.dataset.tema ?? equipo()) === "oscuro" ? "claro" : "oscuro";
+    const sigueAlEquipo = nuevo === equipo();
+    if (sigueAlEquipo) delete raiz.dataset.tema;
+    else raiz.dataset.tema = nuevo;
+
+    try {
+      if (sigueAlEquipo) localStorage.removeItem("tema");
+      else localStorage.setItem("tema", nuevo);
+    } catch {
+      // La elección dura hasta recargar.
+    }
+  }
+
+  /** Los colores nuevos entran por un hexágono que crece desde el botón, como el del logo. */
+  function cambiarConHexagono(boton) {
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      alternar();
+      return;
+    }
+
+    const caja = boton.getBoundingClientRect();
+    const x = caja.left + caja.width / 2;
+    const y = caja.top + caja.height / 2;
+    const radio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) / 0.86;
+    const esquinas = [[-1, 0], [-0.5, -0.87], [0.5, -0.87], [1, 0], [0.5, 0.87], [-0.5, 0.87]];
+    const hexagono = (r) => `polygon(${esquinas.map(([dx, dy]) => `${x + dx * r}px ${y + dy * r}px`).join(", ")})`;
+
+    document
+      .startViewTransition(alternar)
+      .ready.then(() =>
+        raiz.animate(
+          { clipPath: [hexagono(0), hexagono(radio)] },
+          { duration: 750, easing: "cubic-bezier(0.77, 0, 0.175, 1)", pseudoElement: "::view-transition-new(root)" },
+        ),
+      )
+      .catch(() => {
+        // Una segunda pulsación salta la animación anterior; el color ya cambió.
+      });
+  }
+
+  document.addEventListener("click", ({ target }) => {
+    const boton = target instanceof Element && target.closest("[data-boton-tema]");
+    if (boton) cambiarConHexagono(boton);
+  });
+})();
+d:X
+0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demo-web-servicios-ti/_next/static/chunks/1itejyjl_sa4d.css","precedence":"next"}],["$","script","script-0",{"src":"/demo-web-servicios-ti/_next/static/chunks/31uhvq1pvpgfy.js","async":true}],["$","script","script-1",{"src":"/demo-web-servicios-ti/_next/static/chunks/1nx5ac2ow8zwc.js","async":true}]],["$","html",null,{"lang":"es-PE","className":"RobY9q_variable","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]}],["$","body",null,{"children":[["$","a",null,{"className":"saltar","href":"#contenido","children":"Saltar al contenido"}],["$","aside",null,{"className":"aviso","aria-label":"Aviso","children":"Propuesta de diseño de NinjaTech. No es la web oficial de Overware."}],["$","header",null,{"className":"cabecera","children":["$","div",null,{"className":"ancho","children":[["$","$L5",null,{"className":"marca","href":"/","prefetch":false,"children":["$","$L6",null,{"src":"/demo-web-servicios-ti/material/empresa/logo.webp","width":679,"height":175,"alt":"Overware Technology, inicio","preload":true,"fetchPriority":"high"}]}],"$L7"]}]}],"$L8","$L9","$La","$Lb"]}]]}]]}],"p":"$@c","v":null,"s":"$d"}}},"u":"$@e","b":"B1SX0HMbCTM_l1mNQ4fiB"}
+f:I[84979,["$3","$4"],"Navegacion"]
+11:I[74559,["$3","$4"],"Movimiento"]
+12:I[17003,["$3","$4"],"Flotante"]
+10:T450,M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z7:["$","div",null,{"className":"cabecera-acciones","children":[["$","$Lf",null,{"servicios":[{"titulo":"Seguridad de la información y ciberseguridad","ruta":"/servicios/ciberseguridad"},{"titulo":"Redes y telecomunicaciones","ruta":"/servicios/redes"},{"titulo":"Infraestructura on premise","ruta":"/servicios/infraestructura-on-premise"},{"titulo":"Infraestructura cloud","ruta":"/servicios/infraestructura-cloud"},{"titulo":"Consultoría de proyectos","ruta":"/servicios/consultoria"},{"titulo":"Outsourcing de TI","ruta":"/servicios/outsourcing"}]}],["$","button",null,{"type":"button","className":"boton-icono","data-boton-tema":true,"children":[["$","span",null,{"className":"ver-en-claro","children":[["$","svg",null,{"viewBox":"0 0 24 24","width":"22","height":"22","aria-hidden":"true","children":["$","path",null,{"d":"M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z","fill":"currentColor"}]}],["$","span",null,{"className":"oculto","children":"Cambiar a tema oscuro"}]]}],["$","span",null,{"className":"ver-en-oscuro","children":[["$","svg",null,{"viewBox":"0 0 24 24","width":"22","height":"22","fill":"none","stroke":"currentColor","strokeWidth":"2","strokeLinecap":"round","aria-hidden":"true","children":[["$","circle",null,{"cx":"12","cy":"12","r":"4.5","fill":"currentColor"}],["$","path",null,{"d":"M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"}]]}],["$","span",null,{"className":"oculto","children":"Cambiar a tema claro"}]]}]]}],["$","a",null,{"className":"boton boton-whatsapp boton-cabecera","href":"https://wa.me/51995222437?text=Hola%2C%20Overware.%20Quiero%20pedir%20una%20cotizaci%C3%B3n.","target":"_blank","rel":"noreferrer","children":[["$","svg",null,{"viewBox":"0 0 24 24","width":"22","height":"22","fill":"currentColor","aria-hidden":"true","children":["$","path",null,{"d":"$10"}]}],["$","span",null,{"children":"Cotizar"}]]}]]}]
+8:["$","svg",null,{"className":"solo-lector","width":"0","height":"0","aria-hidden":"true","children":[["$","clipPath",null,{"id":"corte-derecha","clipPathUnits":"objectBoundingBox","children":["$","path",null,{"d":"M0 0H1L.86 .32Q.83 .38 .87 .43L.885 .45Q.92 .5 .895 .56L.79 1H0Z"}]}],["$","clipPath",null,{"id":"corte-izquierda","clipPathUnits":"objectBoundingBox","children":["$","path",null,{"d":"M1 1H0L.14 .68Q.17 .62 .13 .57L.115 .55Q.08 .5 .105 .44L.21 0H1Z"}]}]]}]
+9:["$","main",null,{"id":"contenido","children":["$","section",null,{"className":"encabezado","children":[["$","svg",null,{"className":"trazos","viewBox":"-14 0 628 520","aria-hidden":"true","children":[["$","g","1.3",{"transform":"translate(300 260) scale(1.3) translate(-300 -260)","opacity":0.5,"children":[["$","path",null,{"d":"M8 260 154 8H352L270 172q-15 30 8 54l8 9q22 25 7 55L244 512H154Z","pathLength":1}],["$","path",null,{"d":"M592 260 446 512H264l49-222q15-30-7-55l-8-9q-23-24-8-54L372 8h74Z","pathLength":1}]]}],["$","g","1.75",{"transform":"translate(300 260) scale(1.75) translate(-300 -260)","opacity":0.37,"children":[["$","path",null,{"d":"M8 260 154 8H352L270 172q-15 30 8 54l8 9q22 25 7 55L244 512H154Z","pathLength":1}],["$","path",null,{"d":"M592 260 446 512H264l49-222q15-30-7-55l-8-9q-23-24-8-54L372 8h74Z","pathLength":1}]]}],["$","g","2.3",{"transform":"translate(300 260) scale(2.3) translate(-300 -260)","opacity":0.24,"children":[["$","path",null,{"d":"M8 260 154 8H352L270 172q-15 30 8 54l8 9q22 25 7 55L244 512H154Z","pathLength":1}],["$","path",null,{"d":"M592 260 446 512H264l49-222q15-30-7-55l-8-9q-23-24-8-54L372 8h74Z","pathLength":1}]]}]]}],["$","div",null,{"className":"ancho","children":[["$","h1",null,{"children":"No encontramos esta página"}],["$","div",null,{"children":[["$","p",null,{"className":"entradilla","children":"Puede que la dirección haya cambiado o esté mal escrita."}],["$","p",null,{"className":"acciones","children":[["$","$L5",null,{"className":"boton","href":"/","prefetch":false,"children":"Ir al inicio"}],["$","$L5",null,{"className":"boton boton-borde","href":"/servicios","prefetch":false,"children":"Ver servicios"}]]}]]}]]}]]}]}]
+a:["$","$L11",null,{}]
+13:T450,M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Zb:["$","footer",null,{"className":"pie","children":[["$","div",null,{"className":"ancho","children":[["$","div",null,{"className":"pie-empresa","children":[["$","$L6",null,{"src":"/demo-web-servicios-ti/material/empresa/logo.webp","width":679,"height":175,"alt":"","preload":false}],["$","p",null,{"children":"Calle Loma Airosa 154, Prolongación Benavides, Santiago de Surco, Lima"}],["$","ul",null,{"children":[["$","li","+51 995 222 437",{"children":["$","a",null,{"href":"tel:+51995222437","children":"+51 995 222 437"}]}],["$","li","+51 930 288 651",{"children":["$","a",null,{"href":"tel:+51930288651","children":"+51 930 288 651"}]}]]}]]}],["$","nav",null,{"aria-labelledby":"pie-servicios","children":[["$","h2",null,{"id":"pie-servicios","children":"Servicios"}],["$","ul",null,{"children":[["$","li","/servicios/ciberseguridad",{"children":["$","$L5",null,{"href":"/servicios/ciberseguridad","prefetch":false,"children":"Seguridad de la información y ciberseguridad"}]}],["$","li","/servicios/redes",{"children":["$","$L5",null,{"href":"/servicios/redes","prefetch":false,"children":"Redes y telecomunicaciones"}]}],["$","li","/servicios/infraestructura-on-premise",{"children":["$","$L5",null,{"href":"/servicios/infraestructura-on-premise","prefetch":false,"children":"Infraestructura on premise"}]}],["$","li","/servicios/infraestructura-cloud",{"children":["$","$L5",null,{"href":"/servicios/infraestructura-cloud","prefetch":false,"children":"Infraestructura cloud"}]}],["$","li","/servicios/consultoria",{"children":["$","$L5",null,{"href":"/servicios/consultoria","prefetch":false,"children":"Consultoría de proyectos"}]}],["$","li","/servicios/outsourcing",{"children":["$","$L5",null,{"href":"/servicios/outsourcing","prefetch":false,"children":"Outsourcing de TI"}]}]]}]]}],["$","nav",null,{"aria-labelledby":"pie-empresa","children":[["$","h2",null,{"id":"pie-empresa","children":"Overware"}],["$","ul",null,{"children":[["$","li","Nosotros",{"children":["$","$L5",null,{"href":"/nosotros","prefetch":false,"children":"Nosotros"}]}],["$","li","Marcas",{"children":["$","$L5",null,{"href":"/marcas","prefetch":false,"children":"Marcas"}]}],["$","li","Clientes",{"children":["$","$L5",null,{"href":"/clientes","prefetch":false,"children":"Clientes"}]}],["$","li","Contacto",{"children":["$","$L5",null,{"href":"/contacto","prefetch":false,"children":"Contacto"}]}]]}]]}],["$","p",null,{"className":"pie-legal","children":["Overware Technology S.A.C."," ","Propuesta de diseño de NinjaTech. No es la web oficial de Overware."]}]]}],["$","$L12",null,{"children":["$","a",null,{"className":"whatsapp-flotante","href":"https://wa.me/51995222437?text=Hola%2C%20Overware.%20Quiero%20pedir%20una%20cotizaci%C3%B3n.","target":"_blank","rel":"noreferrer","children":[["$","svg",null,{"viewBox":"0 0 24 24","width":"22","height":"22","fill":"currentColor","aria-hidden":"true","children":["$","path",null,{"d":"$13"}]}],["$","span",null,{"children":"Escribir por WhatsApp"}]]}]}]]}]
+d:300
+e:true
+d:C
+c:"$undefined"

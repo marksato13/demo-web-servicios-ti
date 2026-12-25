@@ -1,0 +1,7 @@
+:HL["/demo-web-servicios-ti/_next/static/chunks/1itejyjl_sa4d.css","style"]
+:HL["/demo-web-servicios-ti/_next/static/media/0344c0a4a9df02b3-s.p.171shbaxyastj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"slug","t":"d","k":"redes","s":[]},"h":96,"c":"$Q4"}]]
+2:[["children",{"s":"servicios","h":64,"c":"$Q3"}]]
+1:[["children",{"s":"(sitio)","h":48,"c":"$Q2"}]]
+0:{"b":"B1SX0HMbCTM_l1mNQ4fiB","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
